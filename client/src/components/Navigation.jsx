@@ -10,8 +10,8 @@ export default function Navigation() {
   const navItems = [
     { id: 'hero', label: '홈' },
     { id: 'about', label: '소개' },
-    { id: 'experience', label: '경력' },
-    { id: 'skills', label: '스킬' },
+    { id: 'experience', label: '정보' },
+    { id: 'skills', label: '경력' },
     { id: 'projects', label: '프로젝트' },
     { id: 'contact', label: '연락처' },
   ];

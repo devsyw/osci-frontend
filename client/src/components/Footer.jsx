@@ -25,7 +25,7 @@ export default function Footer() {
               Made with <Heart className="h-4 w-4 text-destructive fill-destructive" /> using React
             </p>
             <p className="text-sm text-muted-foreground" data-testid="text-copyright">
-              © 2024 김개발. All rights reserved.
+              © 2025 서영우. All rights reserved.
             </p>
           </div>
         </div>

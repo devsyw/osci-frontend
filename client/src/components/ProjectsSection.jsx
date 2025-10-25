@@ -2,48 +2,61 @@ import { ExternalLink, Github } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import dashboardImg from '@assets/generated_images/Dashboard_web_application_mockup_09d9a389.png';
-import ecommerceImg from '@assets/generated_images/E-commerce_mobile_app_interface_e41cac2a.png';
-import taskImg from '@assets/generated_images/Task_management_app_interface_bf6fd1ba.png';
+import Pot1 from '@assets/generated_images/1-pot.png';
+import Pot2 from '@assets/generated_images/2-pot.png';
+import Pot3 from '@assets/generated_images/3-pot.png';
+import Pot4 from '@assets/generated_images/4-pot.png';
+import Pot5 from '@assets/generated_images/5-pot.png';
+import Pot6 from '@assets/generated_images/6-pot.png';
 
 export default function ProjectsSection() {
   const featuredProjects = [
     {
-      title: '데이터 분석 대시보드',
-      description: '실시간 데이터 시각화 및 분석 도구. React와 D3.js를 활용하여 복잡한 데이터를 직관적으로 표현했습니다. 성능 최적화를 통해 대용량 데이터 처리가 가능합니다.',
-      image: dashboardImg,
-      tags: ['React', 'TypeScript', 'D3.js', 'Node.js'],
+      title: '이랜드몰 Web/App',
+      description: '대규모 커머스 웹 개발/리뉴얼 프로젝트의 통합 아키텍처 설계 및 성능 개선을 주도하고, 주문/상품 모듈 구조를 개선(최적화) 및 운영',
+      image: Pot1,
+      tags: ['SpringBoot', 'Next.js', 'PostgreSQL', 'Redis','Kafka', 'AWS Infra + EKS', 'ArgoCD'],
       github: '#',
-      demo: '#',
+      demo: 'https://www.elandmall.co.kr/',
     },
     {
-      title: '전자상거래 플랫폼',
+      title: '뉴발란스 Web/App',
       description: 'Next.js 기반의 풀스택 쇼핑몰 애플리케이션. 결제 시스템 통합, 재고 관리, 주문 처리 등 완전한 커머스 기능을 구현했습니다.',
-      image: ecommerceImg,
-      tags: ['Next.js', 'PostgreSQL', 'Stripe', 'Tailwind'],
+      image: Pot2,
+      tags: ['SpringBoot', 'React.js', 'MySQL', 'Redis', 'RabbitMQ', 'AWS Infra + EKS', 'ArgoCD'],
       github: '#',
-      demo: '#',
+      demo: 'https://www.nbkorea.com/',
+    },
+    {
+      title: '새롬소프트 운영환경 EKS 마이그레이션',
+      description: '온프레미스 환경에서 운영 중인 레거시 시스템을 AWS EKS 기반 클라우드 인프라로 전환. VPC, EC2, S3, RDS, EKS 등 주요 리소스 구성 및 ArgoCD 기반 CI/CD 파이프라인 구축을 총괄.',
+      image: Pot3,
+      tags: ['AWS EKS', 'Jenkins', 'ArgoCD', 'Gitlab'],
+      github: '#',
+      demo: 'http://www.saeromsoft.com/main/?skin=sub02_1.html',
     },
   ];
 
   const otherProjects = [
     {
-      title: '작업 관리 도구',
-      description: '팀 협업을 위한 칸반 보드 스타일의 작업 관리 애플리케이션',
-      image: taskImg,
-      tags: ['React', 'Firebase', 'Material-UI'],
+      title: '이츠모바일(애슐리/자연별곡) Web/App',
+      description: '매장 관리 및 매출 분석을 위한 모바일 백오피스 앱 설계/구축 AA. React Native 기반 하이브리드 앱으로 프랜차이즈 매장 운영 효율화 달성.',
+      image: Pot4,
+      tags: ['SpringBoot', 'React Native', 'MySQL', 'Redis', 'Jenkins'],
       github: '#',
     },
     {
-      title: '날씨 예보 앱',
-      description: 'OpenWeather API를 활용한 실시간 날씨 정보 제공',
-      tags: ['React', 'API Integration', 'Chart.js'],
+      title: '이랜드글로벌 HR Chatbot',
+      description: '사내 인사/복지 문의 자동화 챗봇 설계 및 프로토타입 구현 AA. Azure AI 및 Keycloak 인증 연동으로 내부 HR 업무 효율화 실현.Gen AI를 활용한 HR 업무 챗봇 개발',
+      image: Pot5,
+      tags: ['SpringBoot', 'Next.js', 'PostgreSQL', 'GitOps', 'Jenkins'],
       github: '#',
     },
     {
-      title: '마크다운 에디터',
-      description: '실시간 프리뷰를 지원하는 웹 기반 마크다운 에디터',
-      tags: ['React', 'CodeMirror', 'Markdown'],
+      title: '이랜드차이나 SSO 시스템',
+      description: '이랜드차이나 전사 통합인증(SSO) 아키텍처 설계 및 구축 담당. 계정 통합, 세션 관리, MFA 도입으로 글로벌 계열사 인증 일원화.',
+      image: Pot6,
+      tags: ['SpringBoot', 'Keycloak', 'Jenkins'],
       github: '#',
     },
   ];
@@ -106,13 +119,14 @@ export default function ProjectsSection() {
                 </div>
 
                 <div className="flex gap-3">
-                  <Button variant="default" size="sm" className="gap-2" data-testid={`button-demo-${index}`}>
-                    <ExternalLink className="h-4 w-4" />
+                  <Button
+                      variant="default"
+                      size="sm"
+                      className="gap-2"
+                      onClick={() => window.open(project.demo, '_blank')}
+                      data-testid={`button-demo-${index}`}>
+                      <ExternalLink className="h-4 w-4" data-testid={`button-demo-${index}`}/>
                     Live Demo
-                  </Button>
-                  <Button variant="outline" size="sm" className="gap-2" data-testid={`button-github-${index}`}>
-                    <Github className="h-4 w-4" />
-                    GitHub
                   </Button>
                 </div>
               </div>
@@ -162,16 +176,6 @@ export default function ProjectsSection() {
                     </Badge>
                   ))}
                 </div>
-
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="w-full gap-2"
-                  data-testid={`button-other-github-${index}`}
-                >
-                  <Github className="h-4 w-4" />
-                  View on GitHub
-                </Button>
               </Card>
             ))}
           </div>

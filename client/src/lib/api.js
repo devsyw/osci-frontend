@@ -1,8 +1,8 @@
-const API_BASE_URL = 'http://43.201.36.232:8080';
-
+// const API_BASE_URL = 'http://43.201.36.232:8080';
+const API_BASE_URL = 'http://localhost:8080';
 export async function fetchResumeData() {
   try {
-    const response = await fetch(`${API_BASE_URL}/api/resumes/0`, {
+    const response = await fetch(`${API_BASE_URL}/api/resumes`, {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json',
