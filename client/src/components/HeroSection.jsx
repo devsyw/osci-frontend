@@ -1,7 +1,7 @@
 import { ArrowDown, Download, Eye } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
-export default function HeroSection() {
+export default function HeroSection({ data }) {
   const scrollToProjects = () => {
     const element = document.getElementById('projects');
     if (element) {
@@ -31,13 +31,13 @@ export default function HeroSection() {
             className="text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight bg-gradient-to-r from-foreground via-primary to-foreground bg-clip-text text-transparent"
             data-testid="text-hero-name"
           >
-            김개발
+            {data?.name || '이름'}
           </h1>
           <p 
             className="text-xl md:text-2xl font-medium text-muted-foreground"
             data-testid="text-hero-title"
           >
-            Full Stack Developer
+            {data?.position || 'Full Stack Developer'}
           </p>
         </div>
 
@@ -45,8 +45,7 @@ export default function HeroSection() {
           className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed"
           data-testid="text-hero-bio"
         >
-          사용자 경험을 최우선으로 생각하며 확장 가능한 웹 애플리케이션을 개발합니다.
-          React와 Node.js를 활용한 풀스택 개발 경험을 보유하고 있습니다.
+          {data?.summary || '사용자 경험을 최우선으로 생각하며 확장 가능한 웹 애플리케이션을 개발합니다.'}
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-4">

@@ -2,7 +2,7 @@ import { Code, Rocket, Users } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import profileImage from '@assets/generated_images/Professional_developer_headshot_portrait_1f3c7c49.png';
 
-export default function AboutSection() {
+export default function AboutSection({ data }) {
   const highlights = [
     {
       icon: Code,
@@ -20,6 +20,8 @@ export default function AboutSection() {
       description: '원활한 커뮤니케이션',
     },
   ];
+
+  const yearsOfExperience = data?.yearsOfExperience || 0;
 
   return (
     <section
@@ -46,18 +48,25 @@ export default function AboutSection() {
             
             <div className="flex-1 space-y-4 text-base md:text-lg leading-relaxed text-muted-foreground">
               <p>
-                안녕하세요! 3년차 풀스택 개발자 김개발입니다. 
-                사용자 중심의 웹 애플리케이션을 만드는 것에 열정을 가지고 있습니다.
+                안녕하세요! {yearsOfExperience}년차 {data?.position || '개발자'} {data?.name || ''}입니다.
               </p>
               <p>
-                React, TypeScript, Node.js를 주로 사용하며, 
-                최신 웹 기술 트렌드를 빠르게 습득하고 프로젝트에 적용합니다.
-                성능 최적화와 사용자 경험 개선에 특히 관심이 많습니다.
+                {data?.summary || '사용자 중심의 웹 애플리케이션을 만드는 것에 열정을 가지고 있습니다.'}
               </p>
-              <p>
-                협업을 통해 더 나은 결과를 만들어내는 것을 좋아하며,
-                코드 리뷰와 지식 공유를 즐깁니다.
-              </p>
+              {data?.email && (
+                <p className="text-sm">
+                  <span className="font-medium text-foreground">Email: </span>
+                  <a href={`mailto:${data.email}`} className="hover-elevate active-elevate-2 px-1 rounded">
+                    {data.email}
+                  </a>
+                </p>
+              )}
+              {data?.phone && (
+                <p className="text-sm">
+                  <span className="font-medium text-foreground">Phone: </span>
+                  {data.phone}
+                </p>
+              )}
             </div>
           </div>
 

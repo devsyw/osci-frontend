@@ -1,7 +1,7 @@
-import { Mail, Github, Linkedin, Twitter } from 'lucide-react';
+import { Mail, Github, Linkedin, Twitter, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
-export default function ContactSection() {
+export default function ContactSection({ data }) {
   const socialLinks = [
     {
       name: 'GitHub',
@@ -43,14 +43,23 @@ export default function ContactSection() {
         </p>
 
         <div className="space-y-8">
-          <a
-            href="mailto:developer@example.com"
-            className="inline-flex items-center gap-3 text-2xl md:text-3xl font-medium hover-elevate active-elevate-2 px-6 py-3 rounded-md transition-all"
-            data-testid="link-email"
-          >
-            <Mail className="h-8 w-8 text-primary" />
-            developer@example.com
-          </a>
+          {data?.email && (
+            <a
+              href={`mailto:${data.email}`}
+              className="inline-flex items-center gap-3 text-2xl md:text-3xl font-medium hover-elevate active-elevate-2 px-6 py-3 rounded-md transition-all"
+              data-testid="link-email"
+            >
+              <Mail className="h-8 w-8 text-primary" />
+              {data.email}
+            </a>
+          )}
+
+          {data?.phone && (
+            <div className="flex items-center justify-center gap-3 text-xl text-muted-foreground">
+              <Phone className="h-6 w-6" />
+              {data.phone}
+            </div>
+          )}
 
           <div className="flex items-center justify-center gap-4 pt-8">
             {socialLinks.map((social, index) => (
